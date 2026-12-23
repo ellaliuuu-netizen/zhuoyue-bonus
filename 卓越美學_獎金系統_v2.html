@@ -1798,6 +1798,7 @@ table tr:hover td{background:rgba(247,240,222,.5);}
         <label class="form-label">正式產品編號（確樣編號）*</label>
         <select class="form-select" id="cf-product" onchange="onConfirmProductChange()"><option value="">請選擇正式編號</option></select>
         <div id="cf-owner-info" style="font-size:12px;margin-top:6px"></div>
+        <div style="font-size:12px;margin-top:4px;color:var(--ink-light)">找不到這支正式編號？<a href="#" onclick="requestNewProductCode();return false" style="color:#a68a3a;font-weight:600">🆕 申請新增正式編號</a>（協理核准後即可選）<span id="cf-prodreq-pending"></span></div>
       </div>
 
       <div class="form-group" id="cf-owner-set-wrap" style="display:none;border:1px solid #b3541e;background:#fbf0ea;border-radius:6px;padding:10px">
@@ -3661,6 +3662,55 @@ async function requestSampleCodeChange(id){
   showToast('✓ 已送出改編號申請（待協理核准）');
   loadRdSamples();
 }
+// ===== 確樣找不到正式編號 → 申請新增（研發課長／協理送出，協理核准才寫入產品主檔）2026-12-23 =====
+async function requestNewProductCode(){
+  const code=(prompt('申請新增正式編號\n\n請輸入訂購單上的正式編號（例：JP000116）：')||'').trim().toUpperCase();
+  if(!code)return;
+  if(!/^JP\d{6}$/.test(code)){alert('格式不對：正式編號是 JP＋6 位數字，例 JP000116');return;}
+  await loadProducts();
+  if(products.some(p=>p.product_code===code)){
+    showToast(`${code} 已在產品主檔，已幫你重新載入選單`);
+    const sel=document.getElementById('cf-product');
+    if(sel){const cur=sel.value; sel.innerHTML='<option value="">請選擇正式編號</option>'+products.map(p=>`<option value="${p.product_code}">${p.product_code} · ${p.product_name}</option>`).join(''); sel.value=cur;}
+    return;
+  }
+  const {data:dup}=await sb.from('product_code_requests').select('id').eq('product_code',code).eq('status','pending');
+  if(dup&&dup.length){showToast(`${code} 已有待審的新增申請，請等協理核准`);return;}
+  const name=(prompt(`${code} 的品名（照訂購單寫，例：修護乳(非正式)）：`)||'').trim();
+  if(!name){showToast('未填品名，已取消申請');return;}
+  const od=(prompt('訂單日期（YYYY-MM-DD，照訂購單；不確定可留空）：')||'').trim();
+  if(od&&!/^\d{4}-\d{2}-\d{2}$/.test(od)){alert('日期格式要 YYYY-MM-DD，例 2026-12-18');return;}
+  const note=(prompt('備註（選填）：例：12/18 群組看到新增訂單')||'').trim();
+  const {data:u}=await sb.auth.getUser();
+  const {error}=await sb.from('product_code_requests').insert({product_code:code,product_name:name,order_date:od||null,note:note||null,requested_by:u.user.id});
+  if(error){showToast(/one_pending|duplicate key/i.test(error.message||'')?`${code} 已有待審申請`:'送出失敗：'+error.message);return;}
+  showToast(`✓ 已送出 ${code} 新增申請（待協理核准，核准後重新開確樣視窗即可選）`);
+  renderMyProductReqs(); if(currentRole==='manager')loadPendingReviews();
+}
+async function renderMyProductReqs(){
+  const el=document.getElementById('cf-prodreq-pending'); if(!el)return;
+  const {data:u}=await sb.auth.getUser();
+  const {data}=await sb.from('product_code_requests').select('id,product_code').eq('status','pending').eq('requested_by',u?.user?.id||'');
+  el.innerHTML=(data||[]).length?'<br>待協理核准：'+data.map(q=>`<strong>${q.product_code}</strong> <a href="#" onclick="cancelProductReq('${q.id}');return false" style="color:var(--ink-faint)">撤回</a>`).join('、'):'';
+}
+async function cancelProductReq(reqId){
+  if(!confirm('確定撤回這筆新增編號申請？'))return;
+  const {error}=await sb.rpc('cancel_product_code_request',{p_req:reqId});
+  if(error){showToast('撤回失敗：'+error.message);return;}
+  showToast('✓ 已撤回');renderMyProductReqs();if(currentRole==='manager')loadPendingReviews();
+}
+async function approveProductReq(reqId){
+  if(!confirm('確定核准新增這支正式編號？\n\n核准後會寫進產品主檔（只寫編號＋品名），研發即可確樣選用。請先對過訂購單。'))return;
+  const {error}=await sb.rpc('approve_product_code_request',{p_req:reqId,p_note:null});
+  if(error){showToast('核准失敗：'+error.message);return;}
+  showToast('✓ 已核准，產品主檔已新增');await loadProducts();loadPendingReviews();
+}
+async function rejectProductReq(reqId){
+  const note=prompt('退回原因：');if(!note)return;
+  const {error}=await sb.rpc('reject_product_code_request',{p_req:reqId,p_note:note});
+  if(error){showToast('退回失敗：'+error.message);return;}
+  showToast('✓ 已退回');loadPendingReviews();
+}
 async function cancelCodeChange(reqId){
   if(!confirm('確定撤回這筆改編號申請？\n\n撤回後編號維持原樣，需要時可重新申請。'))return;
   const {error}=await sb.rpc('cancel_sample_code_change',{p_req:reqId});
@@ -3989,11 +4039,13 @@ async function loadPendingReviews(){
   const {data}=await sb.from('rd_samples').select('*, employees!rd_samples_employee_id_fkey(name)').eq('approval_status','pending_review').order('sample_date',{ascending:false});
   const {data:codeReqs}=await sb.from('rd_sample_code_change_requests').select('id,old_code,new_code,reason,requested_at,rd_samples(sample_date,item_name,employees!rd_samples_employee_id_fkey(name))').eq('status','pending').order('requested_at',{ascending:false});
   const codeRows=(codeReqs||[]).map(q=>`<tr><td>${q.rd_samples?.sample_date||'—'}</td><td><strong>${q.old_code}</strong> → <strong style="color:#a68a3a">${q.new_code}</strong></td><td>${q.rd_samples?.item_name||'—'}</td><td>${q.rd_samples?.employees?.name||'-'}</td><td><span class="badge badge-gold">🔢 改編號</span></td><td>${q.reason}</td><td><button class="btn btn-primary btn-sm" onclick="approveCodeChange('${q.id}')">✓ 核准</button> <button class="btn btn-outline btn-sm" onclick="rejectCodeChange('${q.id}')">退回</button></td></tr>`).join('');
-  const n=(data?.length||0)+(codeReqs?.length||0);
+  const {data:prodReqs}=await sb.from('product_code_requests').select('id,product_code,product_name,order_date,note,requested_at,requester_name').eq('status','pending').order('requested_at',{ascending:false});
+  const prodRows=(prodReqs||[]).map(q=>`<tr><td>${q.order_date||(q.requested_at||'').slice(0,10)}</td><td><strong style="color:#a68a3a">${q.product_code}</strong></td><td>${esc2(q.product_name)}</td><td>${esc2(q.requester_name||'-')}</td><td><span class="badge badge-gold">🆕 新增編號</span></td><td>${esc2(q.note||'訂單日 '+(q.order_date||'未填'))}</td><td><button class="btn btn-primary btn-sm" onclick="approveProductReq('${q.id}')">✓ 核准</button> <button class="btn btn-outline btn-sm" onclick="rejectProductReq('${q.id}')">退回</button></td></tr>`).join('');
+  const n=(data?.length||0)+(codeReqs?.length||0)+(prodReqs?.length||0);
   const cnt=document.getElementById('rds-pending-count');
   if(cnt)cnt.textContent=`${n} 筆`;
   const emptyHtml='<div class="empty-state"><div class="empty-icon">✓</div><div style="font-size:14px">沒有待審核項目</div></div>';
-  const html = (!n)?emptyHtml:`<table><thead><tr><th>日期</th><th>樣品編號</th><th>品項</th><th>研發</th><th>類型</th><th>原因</th><th>動作</th></tr></thead><tbody>${codeRows}${(data||[]).map(s=>{
+  const html = (!n)?emptyHtml:`<table><thead><tr><th>日期</th><th>樣品編號</th><th>品項</th><th>研發</th><th>類型</th><th>原因</th><th>動作</th></tr></thead><tbody>${prodRows}${codeRows}${(data||[]).map(s=>{
     const isEdit=!!s.edit_reason;
     const typeBadge=isEdit?'<span class="badge badge-gold">📝 修改</span>':`<span class="badge badge-blue">⏰ 補登 ${s.delay_days}天</span>`;
     const reasonText=isEdit?s.edit_reason:(s.approval_reason||'（隔天補登）');
@@ -4010,15 +4062,17 @@ async function loadTodoCenter(){
   const isMgr=(currentRole==='manager');
   if(badge) badge.style.display=isMgr?'':'none';
   if(!isMgr) return;
-  const [smp, dl, rq, cy, cr] = await Promise.all([
+  const [smp, dl, rq, cy, cr, pr] = await Promise.all([
     sb.from('rd_samples').select('sample_date,sample_code,item_name,delay_days,approval_reason,edit_reason,employees!rd_samples_employee_id_fkey(name)').eq('approval_status','pending_review').order('sample_date',{ascending:false}),
     sb.from('rd_deal_bonuses').select('official_product_code,segment,amount,recognized_at,employees(name)').eq('status','pending_review').order('recognized_at',{ascending:false}),
     sb.from('rd_confirm_change_requests').select('action,requested_at,official_product_code,src:rd_sample_customers!rd_confirm_change_requests_sample_customer_id_fkey(official_product_code,rd_customers(short_name))').eq('status','pending').order('requested_at',{ascending:false}),
     sb.from('rd_monthly_settlement').select('year,month,sample_count,carryover_deadline,employees(name)').eq('status','pending_carryover').order('carryover_deadline'),
-    sb.from('rd_sample_code_change_requests').select('old_code,new_code,reason,rd_samples(sample_date,item_name,delay_days,employees!rd_samples_employee_id_fkey(name))').eq('status','pending')
+    sb.from('rd_sample_code_change_requests').select('old_code,new_code,reason,rd_samples(sample_date,item_name,delay_days,employees!rd_samples_employee_id_fkey(name))').eq('status','pending'),
+    sb.from('product_code_requests').select('product_code,product_name,order_date,requested_at,note,requester_name').eq('status','pending')
   ]);
   const crD=(cr.data||[]).map(q=>({sample_date:q.rd_samples?.sample_date,sample_code:`${q.old_code} → ${q.new_code}`,item_name:q.rd_samples?.item_name,delay_days:q.rd_samples?.delay_days,employees:q.rd_samples?.employees,edit_reason:'🔢 改編號：'+q.reason}));
-  const sD=[...crD,...(smp.data||[])], dD=dl.data||[], rD=rq.data||[], cD=cy.data||[];
+  const prD=(pr.data||[]).map(q=>({sample_date:q.order_date||(q.requested_at||'').slice(0,10),sample_code:q.product_code,item_name:q.product_name,delay_days:0,employees:{name:q.requester_name||'-'},edit_reason:'🆕 新增正式編號'+(q.note?'：'+q.note:'')}));
+  const sD=[...prD,...crD,...(smp.data||[])], dD=dl.data||[], rD=rq.data||[], cD=cy.data||[];
   const pD=await _pendingDepositOrders();
   const nS=sD.length, nD=dD.length, nR=rD.length, nC=cD.length, nP=pD.length, total=nS+nD+nR+nC+nP;
   if(dot){ dot.style.display=total>0?'':'none'; dot.textContent=total; }
@@ -7419,6 +7473,7 @@ async function openConfirmModal(sampleId){
     .eq('id',sampleId).single();
   if(error||!s){showToast('讀取失敗：'+(error?.message||'找不到紀錄'));return;}
   cfState={sampleId, sample:s, scRows:s.rd_sample_customers||[], activeScId:null};
+  await loadProducts(); renderMyProductReqs(); // 每次開確樣都重抓產品主檔，協理剛核准的新編號不用重新整理頁面就選得到（2026-12-23）
   // 載入本季所有打樣，作為「同品項打樣人」勾選候選
   // 打樣候選撈「全部打樣、不限季度」：打樣常在上一季、確樣/成交拖到這季才做，若只撈當季會漏勾跨季打樣→漏發打樣 30%（新近優先，本筆於 render 置頂當錨點）
   const {data:_cand,error:_ce}=await sb.from('rd_samples').select('id, sample_code, sample_date, item_name, employee_id, employees!rd_samples_employee_id_fkey(name, role_level)').order('sample_date',{ascending:false});
