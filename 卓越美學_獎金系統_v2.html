@@ -5794,7 +5794,7 @@ function computeDealSegments(sc){
 // 制度：打樣未達合格件數=0；達標=1000+(件-合格件數)×55、上限88（合格件數 同仁18／課長13）；成交三段主責50/打樣30/確樣20
 // 確樣登錄截止日＝季末次月第 RD_CONFIRM_CUTOFF_WD 個工作天（制度：截止後才產正式確認表）
 // 已由協理確認「不需研發確樣」的正式編號（試用包／分裝／代購），產表前檢查不再列出
-const RD_NO_CONFIRM_CODES=new Set(['JP000084','JP000089','JP000090','JP000102','JP000103']);
+const RD_NO_CONFIRM_CODES=new Set(['JP000084','JP000089','JP000090','JP000102','JP000103','JP000112']);
 const RD_CONFIRM_CUTOFF_WD=5;
 function rdConfirmCutoff(endY, endM){
   const d=new Date(endY, endM-1, 1); let n=0;
