@@ -512,12 +512,12 @@ table tr:hover td{background:rgba(247,240,222,.5);}
     <div class="nav-tab manager-only" onclick="switchPage('order-import')" id="tab-order-import"><span class="tab-dot" style="background:#8a6d3b"></span>訂單匯入</div>
     <div class="nav-tab manager-only" onclick="switchPage('sales-import')" id="tab-sales-import"><span class="tab-dot" style="background:#7a5c3d"></span>銷貨匯入</div>
     <div class="nav-tab manager-only" onclick="switchPage('products')" id="tab-products"><span class="tab-dot" style="background:#6b4f8a"></span>產品主檔</div>
-    <div class="nav-tab rdmgr-hide" onclick="switchPage('sales')" id="tab-sales"><span class="tab-dot" style="background:#4a7c59"></span>業務部</div>
-    <div class="nav-tab rdmgr-hide" onclick="switchPage('rd')" id="tab-rd"><span class="tab-dot" style="background:#3d6a8a"></span>研發部</div>
+    <div class="nav-tab rdmgr-hide" onclick="switchPage('sales')" id="tab-sales"><span class="tab-dot" style="background:#4a7c59"></span>業務課</div>
+    <div class="nav-tab rdmgr-hide" onclick="switchPage('rd')" id="tab-rd"><span class="tab-dot" style="background:#3d6a8a"></span>研發課</div>
     <div class="nav-tab" onclick="switchPage('rd-sampling')" id="tab-rd-sampling"><span class="tab-dot" style="background:#5d8aa8"></span>研發打樣</div>
-    <div class="nav-tab rdmgr-hide" onclick="switchPage('planning')" id="tab-planning"><span class="tab-dot" style="background:#6b4f8a"></span>企劃部</div>
-    <div class="nav-tab rdmgr-hide" onclick="switchPage('purchase')" id="tab-purchase"><span class="tab-dot" style="background:#3d7a7a"></span>採購部</div>
-    <div class="nav-tab rdmgr-hide" onclick="switchPage('production')" id="tab-production"><span class="tab-dot" style="background:#9c3d3d"></span>生產部</div>
+    <div class="nav-tab rdmgr-hide" onclick="switchPage('planning')" id="tab-planning"><span class="tab-dot" style="background:#6b4f8a"></span>產品企劃課</div>
+    <div class="nav-tab rdmgr-hide" onclick="switchPage('purchase')" id="tab-purchase"><span class="tab-dot" style="background:#3d7a7a"></span>採購課</div>
+    <div class="nav-tab rdmgr-hide" onclick="switchPage('production')" id="tab-production"><span class="tab-dot" style="background:#9c3d3d"></span>廠務課</div>
     <div class="nav-tab rdmgr-hide" onclick="switchPage('history')" id="tab-history"><span class="tab-dot" style="background:#888"></span>獎金紀錄</div>
     <div class="nav-tab manager-only" onclick="switchPage('kpireview')" id="tab-kpireview"><span class="tab-dot" style="background:#6b4f8a"></span>KPI覆核</div>
     <div class="nav-tab manager-only" onclick="switchPage('reconcile')" id="tab-reconcile"><span class="tab-dot" style="background:#8a6d1e"></span>月結對帳</div>
@@ -553,23 +553,23 @@ table tr:hover td{background:rgba(247,240,222,.5);}
           <div class="sidebar-card-desc">會計銷貨明細</div>
         </div>
         <div class="sidebar-card rdmgr-hide" onclick="switchPage('rd');setSidebarActive(this)">
-          <div class="sidebar-card-title"><span class="dept-icon" style="background:#3d6a8a"></span>研發部獎金</div>
+          <div class="sidebar-card-title"><span class="dept-icon" style="background:#3d6a8a"></span>研發課獎金</div>
           <div class="sidebar-card-desc">確樣件數試算</div>
         </div>
         <div class="sidebar-card rdmgr-hide" onclick="switchPage('sales');setSidebarActive(this)">
-          <div class="sidebar-card-title"><span class="dept-icon" style="background:#4a7c59"></span>業務部獎金</div>
+          <div class="sidebar-card-title"><span class="dept-icon" style="background:#4a7c59"></span>業務課獎金</div>
           <div class="sidebar-card-desc">月獎金＋季度回款達標</div>
         </div>
         <div class="sidebar-card rdmgr-hide" onclick="switchPage('planning');setSidebarActive(this)">
-          <div class="sidebar-card-title"><span class="dept-icon" style="background:#6b4f8a"></span>企劃部獎金</div>
+          <div class="sidebar-card-title"><span class="dept-icon" style="background:#6b4f8a"></span>產品企劃課獎金</div>
           <div class="sidebar-card-desc">出貨件數＋評分</div>
         </div>
         <div class="sidebar-card rdmgr-hide" onclick="switchPage('purchase');setSidebarActive(this)">
-          <div class="sidebar-card-title"><span class="dept-icon" style="background:#3d7a7a"></span>採購部獎金</div>
+          <div class="sidebar-card-title"><span class="dept-icon" style="background:#3d7a7a"></span>採購課獎金</div>
           <div class="sidebar-card-desc">出貨件數＋評分</div>
         </div>
         <div class="sidebar-card rdmgr-hide" onclick="switchPage('production');setSidebarActive(this)">
-          <div class="sidebar-card-title"><span class="dept-icon" style="background:#9c3d3d"></span>生產部獎金</div>
+          <div class="sidebar-card-title"><span class="dept-icon" style="background:#9c3d3d"></span>廠務課獎金</div>
           <div class="sidebar-card-desc">準時率＋評分</div>
         </div>
       </div>
@@ -682,7 +682,7 @@ table tr:hover td{background:rgba(247,240,222,.5);}
 
       <!-- SALES -->
       <div class="page" id="page-sales">
-        <div class="section-title" style="color:var(--green)">業務部獎金</div>
+        <div class="section-title" style="color:var(--green)">業務課獎金</div>
         <div class="section-desc">三段式：新客獎金（月）＋ 出貨獎金（月）＋ 季度回款達標獎金；月底/季底一鍵結算，資料自動從訂單/出貨匯總</div>
         <div id="sales-readonly-notice" class="read-only-notice" style="display:none">👁 查看模式</div>
         <div class="inner-tabs">
@@ -714,7 +714,7 @@ table tr:hover td{background:rgba(247,240,222,.5);}
                 <button class="btn btn-gold btn-sm" onclick="generateSalesConfirmSheets('month')">產生月確認表</button>
               </div>
             </div>
-            <div class="info-box"><b>月確認表</b>：月底產出當月（新客＋出貨）明細給業務確認，次月同月薪一起發放（每月 5 日）。<b>季確認表</b>：季底彙整三個月＋季度回款達標。<br>產出業務部個人明細：新客獎金（客戶／訂單／訂金入帳日／認列月／發放時間）＋逐月出貨獎金（計獎金額、排除金額、級距）＋季度回款達標＋合計＋異議處理程序＋簽收欄。資料直接取自訂單簿與會計銷貨明細。</div>
+            <div class="info-box"><b>月確認表</b>：月底產出當月（新客＋出貨）明細給業務確認，次月同月薪一起發放（每月 5 日）。<b>季確認表</b>：季底彙整三個月＋季度回款達標。<br>產出業務課個人明細：新客獎金（客戶／訂單／訂金入帳日／認列月／發放時間）＋逐月出貨獎金（計獎金額、排除金額、級距）＋季度回款達標＋合計＋異議處理程序＋簽收欄。資料直接取自訂單簿與會計銷貨明細。</div>
           </div>
           <div class="card"><div class="card-header"><div class="card-title">出貨獎金對照表</div></div>
             <table><thead><tr><th>出貨金額</th><th class="td-right">比例</th></tr></thead><tbody>
@@ -752,14 +752,14 @@ table tr:hover td{background:rgba(247,240,222,.5);}
           </div>
         </div>
         <div id="sales-sum-sec" style="display:none">
-          <div class="card"><div class="card-header"><div class="card-title">本季業務部彙整</div><button class="btn btn-outline btn-sm" onclick="exportDeptCSV('業務部')">匯出 CSV</button></div>
+          <div class="card"><div class="card-header"><div class="card-title">本季業務課彙整</div><button class="btn btn-outline btn-sm" onclick="exportDeptCSV('業務部')">匯出 CSV</button></div>
             <div id="sales-sum-content"></div></div>
         </div>
       </div>
 
       <!-- RD -->
       <div class="page" id="page-rd">
-        <div class="section-title" style="color:var(--blue)">研發部獎金計算</div>
+        <div class="section-title" style="color:var(--blue)">研發課獎金計算</div>
         <div class="section-desc">成交池 ＝ A值 × 劑型基數（制度 v10 起：一筆成交一個池，不乘出貨件數）｜三段：主責 50%／打樣 30%／確樣 20%｜課長加計同仁池 15%｜助理 5%</div>
         <div id="rd-readonly-notice" class="read-only-notice" style="display:none">👁 查看模式</div>
         <div class="inner-tabs">
@@ -772,7 +772,7 @@ table tr:hover td{background:rgba(247,240,222,.5);}
         <div id="rd-calc-sec">
           <div class="card" style="border-color:var(--gold)">
             <div class="card-header">
-              <div class="card-title">📊 從本季訂單自動算研發部全員獎金（50% 件數比例 + 50% 最後確樣加成）</div>
+              <div class="card-title">📊 從本季訂單自動算研發課全員獎金（50% 件數比例 + 50% 最後確樣加成）</div>
               <button class="btn btn-gold btn-sm" onclick="calcRdAllFromOrders()">▶ 一鍵試算</button>
             </div>
             <div class="info-box" style="font-size:12px">會自動撈本季每張訂單的研發貢獻紀錄（含件數 + 最後確樣 flag），套 50/50 拆分公式（依 v8 規則：基礎 50% 按件數比例 + 成交加成 50% 由最終確樣者獨得），列出每位研發的總獎金。試算結果可以一鍵儲存到獎金紀錄。</div>
@@ -871,7 +871,7 @@ table tr:hover td{background:rgba(247,240,222,.5);}
                 <button class="btn btn-outline btn-sm" onclick="exportDealReportCSV()">匯出 CSV</button>
               </div>
             </div>
-            <div class="info-box" style="font-size:12px">本季（<span id="rpt-period"></span>）研發成交獎金。上＝研發部總表（你跟財務對帳）；下＝個人明細（選人看他領到的）。</div>
+            <div class="info-box" style="font-size:12px">本季（<span id="rpt-period"></span>）研發成交獎金。上＝研發課總表（你跟財務對帳）；下＝個人明細（選人看他領到的）。</div>
             <div id="rpt-summary"></div>
             <hr class="divider">
             <div style="margin-bottom:8px"><label class="form-label" style="display:inline;margin-right:6px">個人明細</label>
@@ -1031,7 +1031,7 @@ table tr:hover td{background:rgba(247,240,222,.5);}
 
       <!-- PLANNING -->
       <div class="page" id="page-planning">
-        <div class="section-title" style="color:var(--purple)">企劃部獎金計算</div>
+        <div class="section-title" style="color:var(--purple)">產品企劃課獎金計算</div>
         <div class="section-desc">2026 Q3 起依《產品企劃部獎金制度 v1 確認版》：季獎金＝件數獎金（依字卡等級）× 季度加成 ＋ KPI 表現獎金。2026 Q2 以前依 v7（階梯逐件累加）。</div>
         <div id="plan-readonly-notice" class="read-only-notice" style="display:none">👁 查看模式</div>
         <div class="card manager-only" id="plan-attrib-card">
@@ -1042,7 +1042,7 @@ table tr:hover td{background:rgba(247,240,222,.5);}
           <button class="btn btn-gold" style="margin-top:10px" onclick="renderPlanAttribution()">🔄 重新載入歸屬</button>
         </div>
         <div class="card">
-          <div class="card-header"><div class="card-title">✏️ 企劃部試算</div></div>
+          <div class="card-header"><div class="card-title">✏️ 產品企劃課試算</div></div>
           <div class="form-row">
             <div class="form-group"><label class="form-label">企劃人員</label><select class="form-select" id="plan-emp-sel"><option value="">請選擇</option></select></div>
             <div class="form-group"><label class="form-label">職稱</label><div id="plan-role-display" style="padding:9px 0;font-size:13px;color:var(--ink-faint)">選擇人員後自動顯示</div><input type="hidden" id="plan-role" value="同仁" /></div>
@@ -1094,7 +1094,7 @@ table tr:hover td{background:rgba(247,240,222,.5);}
               <button class="btn btn-outline btn-sm" onclick="generateDeptConfirmSheets('企劃部')">產生確認表</button>
             </div>
           </div>
-          <div class="info-box">產出所選季度的企劃部獎金明細（草稿即可產出，簽回無誤後再到「KPI覆核」放行）。2026 Q3 起（v1）：計件品項逐筆（字卡等級、首發／追加／承接、單價）＋季度加成＋KPI 六項＋公司核定事項＋合計＋異議處理程序＋簽收欄。</div>
+          <div class="info-box">產出所選季度的產品企劃課獎金明細（草稿即可產出，簽回無誤後再到「KPI覆核」放行）。2026 Q3 起（v1）：計件品項逐筆（字卡等級、首發／追加／承接、單價）＋季度加成＋KPI 六項＋公司核定事項＋合計＋異議處理程序＋簽收欄。</div>
         </div>
       </div>
 
@@ -1116,11 +1116,11 @@ table tr:hover td{background:rgba(247,240,222,.5);}
 
       <!-- PURCHASE -->
       <div class="page" id="page-purchase">
-        <div class="section-title" style="color:var(--teal)">採購部獎金計算</div>
+        <div class="section-title" style="color:var(--teal)">採購課獎金計算</div>
         <div class="section-desc" id="pur-desc">季獎金 = 出貨件數獎金 ＋ 評分加成 ＋ 兼任生管補貼</div>
         <div id="pur-readonly-notice" class="read-only-notice" style="display:none">👁 查看模式</div>
         <div class="card">
-          <div class="card-header"><div class="card-title">🛒 採購部試算</div></div>
+          <div class="card-header"><div class="card-title">🛒 採購課試算</div></div>
           <div class="form-row">
             <div class="form-group"><label class="form-label">採購人員</label><select class="form-select" id="pur-emp-sel"><option value="">請選擇</option></select></div>
             <div class="form-group"><label class="form-label">公司當季總出貨件數（系統自動帶，可手改）</label>
@@ -1175,13 +1175,13 @@ table tr:hover td{background:rgba(247,240,222,.5);}
               <button class="btn btn-outline btn-sm" onclick="generatePurConfirmSheets()">產生確認表</button>
             </div>
           </div>
-          <div class="info-box">產出所選季度的採購部獎金明細（草稿即可產出，請先確認上方季度），可列印或存 PDF 給同仁簽收；簽回無誤後再到「KPI覆核」放行。2026 Q2 以前（v4）：件數＋評分四面向＋兼任補貼；2026 Q3 起（v1 確認版）：件數＋到料準時率＋議價成效＋新廠商開發＋評分三面向（Q3 到料準時率不計、另發兼任生管補貼）。尚未存草稿的季度不會有資料。</div>
+          <div class="info-box">產出所選季度的採購課獎金明細（草稿即可產出，請先確認上方季度），可列印或存 PDF 給同仁簽收；簽回無誤後再到「KPI覆核」放行。2026 Q2 以前（v4）：件數＋評分四面向＋兼任補貼；2026 Q3 起（v1 確認版）：件數＋到料準時率＋議價成效＋新廠商開發＋評分三面向（Q3 到料準時率不計、另發兼任生管補貼）。尚未存草稿的季度不會有資料。</div>
         </div>
       </div>
 
       <!-- PRODUCTION -->
       <div class="page" id="page-production">
-        <div class="section-title" style="color:var(--red)">生產部獎金計算</div>
+        <div class="section-title" style="color:var(--red)">廠務課獎金計算</div>
         <div class="section-desc">季獎金 = 出貨件數獎金 ＋ 準時率獎金 ＋ 評分加成（依《生管部獎金制度 v1 確認版》三項獨立計算、直接加總，再乘試用期比例）</div>
         <div class="info-box" id="prod-mode-note" style="font-size:13px"></div>
         <div id="prod-readonly-notice" class="read-only-notice" style="display:none">👁 查看模式</div>
@@ -1252,7 +1252,7 @@ table tr:hover td{background:rgba(247,240,222,.5);}
             <button class="btn btn-danger btn-sm manager-only" onclick="clearQuarterData()">清除本季資料</button>
           </div>
         </div>
-        <div class="section-desc">所有已儲存的獎金計算記錄。<b>⚠️ 此區僅涵蓋各部門季獎金與團隊加成（bonus_records）</b>；研發部的成交獎金與打樣獎金存放於各自的表，請以上方「本季發放總表」為準。</div>
+        <div class="section-desc">所有已儲存的獎金計算記錄。<b>⚠️ 此區僅涵蓋各部門季獎金與團隊加成（bonus_records）</b>；研發課的成交獎金與打樣獎金存放於各自的表，請以上方「本季發放總表」為準。</div>
         <div class="card" style="border-color:var(--gold)">
           <div class="card-header">
             <div class="card-title">💰 本季發放總表（給財務）</div>
@@ -1338,7 +1338,7 @@ table tr:hover td{background:rgba(247,240,222,.5);}
         </div>
         <div id="set-rd-sec" style="display:none">
           <div class="card">
-            <div class="card-header"><div class="card-title">研發部 A值設定</div></div>
+            <div class="card-header"><div class="card-title">研發課 A值設定</div></div>
             <div class="form-row">
               <div class="form-group"><label class="form-label">目前 A值（元）</label><input class="form-input" type="number" id="set-aval" value="3000" /></div>
               <div class="form-group"><label class="form-label">基數上限（依階段）</label><input class="form-input" type="number" id="set-maxbase" value="1.2" step="0.1" /></div>
@@ -1527,8 +1527,8 @@ table tr:hover td{background:rgba(247,240,222,.5);}
         <div class="form-group"><label class="form-label">姓名</label><input class="form-input" id="e-name" placeholder="員工姓名" /></div>
         <div class="form-group"><label class="form-label">部門</label>
           <select class="form-select" id="e-dept">
-            <option value="業務部">業務部</option><option value="研發部">研發部</option>
-            <option value="企劃部">企劃部</option><option value="採購部">採購部</option><option value="生產部">生產部</option>
+            <option value="業務部">業務部（業務課／業務行政課）</option><option value="研發部">產品研發部（研發課）</option>
+            <option value="企劃部">業務部（產品企劃課）</option><option value="採購部">採購部（採購課）</option><option value="生產部">生產部（廠務課／製造課／倉儲課）</option><option value="品保部">品保部（品保課）</option>
           </select>
         </div>
       </div>
@@ -1543,7 +1543,7 @@ table tr:hover td{background:rgba(247,240,222,.5);}
       </div>
       <div class="form-row">
         <div class="form-group"><label class="form-label">試用期結束日</label><input class="form-input" id="e-probation" type="date" /></div>
-        <div class="form-group"><label class="form-label">&nbsp;</label><div style="font-size:11px;color:var(--ink-faint);line-height:1.5;padding:8px 0">企劃部三個月試用期規則：若本季季底仍在此日期之前，系統自動將該員該季獎金寫為 0。其他部門可留空。</div></div>
+        <div class="form-group"><label class="form-label">&nbsp;</label><div style="font-size:11px;color:var(--ink-faint);line-height:1.5;padding:8px 0">試用期規則：若本季季底仍在此日期之前，系統自動將該員該季獎金寫為 0。其他部門可留空。</div></div>
       </div>
       <div class="form-group"><label class="form-label">備註</label><input class="form-input" id="e-note" placeholder="例：留職停薪中、兼任生管" /></div>
     </div>
@@ -2150,7 +2150,7 @@ function populateEmpSelects() {
   { const ps=document.getElementById('prod-name'); if(ps&&ps.tagName==='SELECT'){ const cur=ps.value;
       ps.innerHTML='<option value="">— 請選擇 —</option>'+employees.filter(e=>e.dept==='生產部'&&e.is_active).map(e=>`<option value="${e.name}">${e.name}（${e.role_title||''}）</option>`).join('');
       if(cur) ps.value=cur; } }
-  fillSelect('special-emp-sel', allActiveEmps.map(e=>({...e, name:`${e.name}（${e.dept}）`})));
+  fillSelect('special-emp-sel', allActiveEmps.map(e=>({...e, name:`${e.name}（${secOf(e.dept,e.role_title)}）`})));
   fillSelect('o-sales', salesEmps);
 
   // RD chips for order modal
@@ -2203,10 +2203,10 @@ function renderEmployeeList() {
     const daysLeft = Math.ceil((pEnd - today) / 86400000);
     return `<span class="badge" style="background:#fff4e0;color:#a86b1a" title="試用期至 ${emp.probation_end_date}，獎金按比例派發">⏳ 試用中</span><div style="font-size:10px;color:#a86b1a;margin-top:2px">至 ${emp.probation_end_date}<br>剩 ${daysLeft} 天</div>`;
   };
-  el.innerHTML = `<table><thead><tr><th>姓名</th><th>部門</th><th>職稱</th><th class="td-center">狀態</th><th class="td-center">試用期</th><th class="td-center manager-only">轉正月寬限</th><th>備註</th><th class="td-center manager-only">動作</th></tr></thead>
+  el.innerHTML = `<table><thead><tr><th>姓名</th><th>課別</th><th>職稱</th><th class="td-center">狀態</th><th class="td-center">試用期</th><th class="td-center manager-only">轉正月寬限</th><th>備註</th><th class="td-center manager-only">動作</th></tr></thead>
     <tbody>${employees.map(e => `<tr>
       <td style="font-weight:500">${e.name}</td>
-      <td><span class="badge badge-${deptColor(e.dept)}">${e.dept}</span></td>
+      <td><span class="badge badge-${deptColor(e.dept)}">${secOf(e.dept,e.role_title)}</span></td>
       <td>${e.role_title}</td>
       <td class="td-center"><span class="badge badge-${e.is_active?'green':'gray'}">${e.is_active?'在職':'離職/停薪'}</span></td>
       <td class="td-center">${probationBadge(e)}</td>
@@ -2250,7 +2250,7 @@ async function hardDeleteEmployee(empId) {
   const emp = employees.find(e=>e.id===empId);
   if(!emp) return;
   if(!confirm(`⚠️ 永久刪除「${emp.name}」？\n\n此動作不可逆。若該員工有歷史獎金/打樣/訂單紀錄，刪除會被擋下 —— 請改用「設為離職」。\n\n確定要永久刪除？`)) return;
-  if(!confirm(`再次確認：永久刪除 ${emp.name}（${emp.dept} / ${emp.role_title}）？`)) return;
+  if(!confirm(`再次確認：永久刪除 ${emp.name}（${secOf(emp.dept,emp.role_title)} / ${emp.role_title}）？`)) return;
   const {error} = await sb.from('employees').delete().eq('id', empId);
   if(error){
     if(error.code === '23503' || /foreign key|violates/i.test(error.message||'')){
@@ -2948,7 +2948,7 @@ async function loadDashboard() {
   document.getElementById('dash-desc').textContent = `${appSettings.year} ${appSettings.quarter} — ${records.length} 筆獎金紀錄`;
   const tbody = document.getElementById('dash-table-body');
   if (!records.length) { tbody.innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--ink-faint);padding:32px">尚未輸入任何資料</td></tr>'; }
-  else { tbody.innerHTML=records.map(r=>`<tr><td><span class="badge badge-${deptColor(r.dept)}">${r.dept}</span></td><td>${r.name}</td><td style="font-size:12px;color:var(--ink-faint)">${r.detail||''}</td><td class="td-right" style="font-weight:500;font-family:'Noto Serif TC',serif">${fmt(r.bonus)}</td><td class="td-center" style="font-size:11px;color:var(--ink-faint)">${r.created_at?new Date(r.created_at).toLocaleDateString('zh-TW'):''}</td></tr>`).join(''); }
+  else { tbody.innerHTML=records.map(r=>`<tr><td><span class="badge badge-${deptColor(r.dept)}">${secOfRec(r)}</span></td><td>${r.name}</td><td style="font-size:12px;color:var(--ink-faint)">${r.detail||''}</td><td class="td-right" style="font-weight:500;font-family:'Noto Serif TC',serif">${fmt(r.bonus)}</td><td class="td-center" style="font-size:11px;color:var(--ink-faint)">${r.created_at?new Date(r.created_at).toLocaleDateString('zh-TW'):''}</td></tr>`).join(''); }
   renderHistoryTable(records);
   await loadOrders();
   await loadShipments();
@@ -2995,7 +2995,7 @@ function populateSalesMonthSel(){
 async function settleSalesMonth(){
   const ym=document.getElementById('sales-settle-month').value;
   if(!ym){showToast('請選月份');return;}
-  if(!confirm(`確定要結算 ${ym} 業務部月獎金？\n會自動匯總當月新客戶數 + 出貨金額`))return;
+  if(!confirm(`確定要結算 ${ym} 業務課月獎金？\n會自動匯總當月新客戶數 + 出貨金額`))return;
   const [y,m]=ym.split('-').map(Number);
   const start=`${y}-${String(m).padStart(2,'0')}-01`;
   const nm=m===12?`${y+1}-01-01`:`${y}-${String(m+1).padStart(2,'0')}-01`;
@@ -4452,7 +4452,7 @@ function planV1Sheet(k,yr,qq,DISPUTE){
   const _showFull=g||ratio<1;
   const kn=['文案品質','執行效率','主動服務','學習成長','客戶滿意度','專案企劃'];
   const kr=kn.map((n,i)=>`<tr><td>${['①','②','③','④','⑤','⑥'][i]} ${n}</td><td class="c">${sc['s'+(i+1)]??'—'}</td></tr>`).join('');
-  return `<section class="sheet"><h1>企劃部個人獎金確認表</h1>
+  return `<section class="sheet"><h1>產品企劃課個人獎金確認表</h1>
     <div class="meta">${yr} ${qq}｜${k.name}（${k.role_title||''}）｜依《產品企劃部獎金制度 v1 確認版》｜產出日 ${new Date().toISOString().slice(0,10)}</div>
     ${g?`<div class="cbox" style="margin:8px 0;border-style:solid;border-color:#c99a2e"><b>公司核定事項</b><br>${g.note}。<br>核定理由：${g.reason||'—'}</div>`:''}
     <h2>一、件數獎金</h2>
@@ -4912,7 +4912,7 @@ async function generateDeptConfirmSheets(dept){
   const selId = dept==='企劃部' ? 'plan-sheet-q' : 'prod-sheet-q';
   const qq = document.getElementById(selId).value;
   const {data:ks} = await sb.from('kpi_scores').select('*').eq('dept',dept).eq('year',yr).eq('quarter',qq);
-  if(!ks || !ks.length){ showToast(`${yr} ${qq} ${dept}尚無評分紀錄（請先在部門頁評分並存草稿）`); return; }
+  if(!ks || !ks.length){ showToast(`${yr} ${qq} ${deptSec(dept)}尚無評分紀錄（請先在部門頁評分並存草稿）`); return; }
   const {data:lines} = await sb.from('order_lines')
     .select('product_code,item_name_raw,customer_name,order_qty,shipped_qty,bonus_settled_month')
     .eq('bonus_settled_year',yr).eq('bonus_settled_quarter',qq).order('bonus_settled_month');
@@ -4985,7 +4985,7 @@ async function generateDeptConfirmSheets(dept){
     const otBonus = (dept==='生產部' && sc.mode==='v1') ? prodOnTimeBonus(Number(sc.ontime||0)).bonus : 0;
     const base = (k.ship_bonus||0) + (k.kpi_bonus||0) + otBonus;
     const sumSec = dept==='企劃部' ? 3 : 4;
-    pages += `<section class="sheet"><h1>${dept}個人獎金確認表</h1>
+    pages += `<section class="sheet"><h1>${deptSec(dept)}個人獎金確認表</h1>
       <div class="meta">${yr} ${qq}｜${k.name}（${k.role_title||''}）｜產出日 ${new Date().toISOString().slice(0,10)}</div>
       <h2>一、出貨件數獎金</h2>
       <table><tbody>
@@ -5024,7 +5024,7 @@ async function generateDeptConfirmSheets(dept){
     .tb{position:fixed;top:10px;right:10px}@media print{.tb{display:none}}</style>`;
   const w=window.open('','_blank');
   if(!w){showToast('請允許彈出視窗後再試');return;}
-  w.document.write(`<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>${dept}個人獎金確認表 ${yr}${qq}</title>${css}</head><body><div class="tb"><button onclick="window.print()">🖨️ 列印 / 存 PDF</button></div>${pages}</body></html>`);
+  w.document.write(`<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>${deptSec(dept)}個人獎金確認表 ${yr}${qq}</title>${css}</head><body><div class="tb"><button onclick="window.print()">🖨️ 列印 / 存 PDF</button></div>${pages}</body></html>`);
   w.document.close();
 }
 
@@ -5095,7 +5095,7 @@ async function generateSalesConfirmSheets(kind){
     // 季表：新客＋出貨屬月獎金（按月另行發放），本季實發只含季度回款達標獎金（2026-10-02 協理裁示）
     const monthTot=ncTot+shipTot;
     const base=isMonth?monthTot:qBonus, final=Math.round(base*pr.ratio);
-    pages+=`<section class="sheet"><h1>業務部個人獎金確認表${isMonth?'（月）':'（季）'}</h1>
+    pages+=`<section class="sheet"><h1>${secOf(e.dept,e.role_title)}個人獎金確認表${isMonth?'（月）':'（季）'}</h1>
       <div class="meta">${periodLabel}｜${esc2(e.name)}（${esc2(e.role_title||'')}）｜產出日 ${new Date().toISOString().slice(0,10)}</div>
       <h2>一、新客獎金</h2>
       <table><thead><tr><th>客戶</th><th>訂單編號</th><th>簽單日</th><th>訂金入帳日</th><th class="c">認列月</th><th class="c">依制度應發月</th><th class="r">獎金</th></tr></thead>
@@ -5138,7 +5138,7 @@ async function generateSalesConfirmSheets(kind){
     .tb{position:fixed;top:10px;right:10px}@media print{.tb{display:none}}</style>`;
   const w=window.open('','_blank');
   if(!w){showToast('請允許彈出視窗後再試');return;}
-  w.document.write(`<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>業務部個人獎金確認表 ${periodLabel}</title>${css}</head><body><div class="tb"><button onclick="window.print()">🖨️ 列印 / 存 PDF</button></div>${pages}</body></html>`);
+  w.document.write(`<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>業務課個人獎金確認表 ${periodLabel}</title>${css}</head><body><div class="tb"><button onclick="window.print()">🖨️ 列印 / 存 PDF</button></div>${pages}</body></html>`);
   w.document.close();
 }
 
@@ -5150,7 +5150,7 @@ function purV1Sheet(k,yr,qq,ship,lines,pname){
   const ot=prodOnTimeBonus(Number(sc.ontime||0));
   const supp=Number(sc.supplement_v1||0), q3=sc.ot_q3;
   const sub=(k.ship_bonus||0)+(sc.ot_bonus||0)+(sc.bargain||0)+(sc.newsup||0)+(sc.score_bonus||0)+supp;
-  return `<section class="sheet"><h1>採購部個人獎金確認表</h1>
+  return `<section class="sheet"><h1>採購課個人獎金確認表</h1>
     <div class="meta">${yr} ${qq}｜${k.name}（${k.role_title||'採購'}）｜依《採購部獎金制度 v1 確認版》｜產出日 ${new Date().toISOString().slice(0,10)}</div>
     <h2>一、出貨件數獎金</h2>
     <table><tbody><tr><td>本季計件件數</td><td class="r"><b>${k.ship_count||0} 件</b></td></tr><tr><td>級距計算</td><td class="r">${ship.breakdown||'—'}</td></tr><tr><td>件數獎金</td><td class="r"><b>${fmt(k.ship_bonus||0)}</b></td></tr></tbody></table>
@@ -5192,7 +5192,7 @@ async function generatePurConfirmSheets(){
   const yr = appSettings.year;
   const qq = document.getElementById('pur-sheet-q').value;
   const {data:ks} = await sb.from('kpi_scores').select('*').eq('dept','採購部').eq('year',yr).eq('quarter',qq);
-  if(!ks || !ks.length){ showToast(`${yr} ${qq} 採購部尚無評分紀錄（請先在部門頁評分並存草稿）`); return; }
+  if(!ks || !ks.length){ showToast(`${yr} ${qq} 採購課尚無評分紀錄（請先在部門頁評分並存草稿）`); return; }
   const qm = ({Q1:[1,2,3],Q2:[4,5,6],Q3:[7,8,9],Q4:[10,11,12]})[qq];
   const {data:lines} = await sb.from('order_lines')
     .select('product_code,item_name_raw,customer_name,order_qty,shipped_qty,sign_date,bonus_settled_month')
@@ -5208,7 +5208,7 @@ async function generatePurConfirmSheets(){
     const base = (k.ship_bonus||0) + (k.kpi_bonus||0) + supplement;
     const ratio = Number(k.probation_ratio||1);
     const rows = (lines||[]).map((l,i)=>`<tr><td class="c">${i+1}</td><td>${l.product_code}</td><td>${pname(l.product_code)||l.item_name_raw||''}</td><td>${l.customer_name||''}</td><td class="r">${(l.order_qty||0).toLocaleString()}</td><td class="r">${(l.shipped_qty||0).toLocaleString()}</td><td class="c">${l.bonus_settled_month} 月</td></tr>`).join('');
-    pages += `<section class="sheet"><h1>採購部個人獎金確認表</h1>
+    pages += `<section class="sheet"><h1>採購課個人獎金確認表</h1>
       <div class="meta">${yr} ${qq}｜${k.name}（${k.role_title||'採購'}）｜產出日 ${new Date().toISOString().slice(0,10)}</div>
 
       <h2>一、出貨件數獎金</h2>
@@ -5268,7 +5268,7 @@ async function generatePurConfirmSheets(){
     .cbox{margin-top:16px;border:1px dashed #999;padding:10px 12px;font-size:12px}.sign{margin-top:14px}
     @media screen{body{background:#eee;padding:20px}.sheet{background:#fff;padding:28px 32px;box-shadow:0 2px 12px rgba(0,0,0,.15)}}
     .tb{position:fixed;top:10px;right:10px}@media print{.tb{display:none}}</style>`;
-  const html=`<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>採購部個人獎金確認表 ${yr}${qq}</title>${css}</head><body><div class="tb"><button onclick="window.print()">🖨️ 列印 / 存 PDF</button></div>${pages}</body></html>`;
+  const html=`<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>採購課個人獎金確認表 ${yr}${qq}</title>${css}</head><body><div class="tb"><button onclick="window.print()">🖨️ 列印 / 存 PDF</button></div>${pages}</body></html>`;
   const w=window.open('','_blank');
   if(!w){showToast('請允許彈出視窗後再試');return;}
   w.document.write(html); w.document.close();
@@ -5418,7 +5418,7 @@ function renderHistoryTable(records){
   const el=document.getElementById('history-content');
   if(!records||!records.length){el.innerHTML='<div class="empty-state"><div class="empty-icon">📋</div><div style="font-size:14px">尚無紀錄</div></div>';return;}
   el.innerHTML=`<table><thead><tr><th>季度</th><th>部門</th><th>姓名</th><th>說明</th><th class="td-right">獎金</th></tr></thead>
-    <tbody>${records.map(r=>`<tr><td style="font-size:11px;color:var(--ink-faint)">${r.year} ${r.quarter}</td><td><span class="badge badge-${deptColor(r.dept)}">${r.dept}</span></td><td>${r.name}</td><td style="font-size:12px;color:var(--ink-faint)">${r.detail||''}</td><td class="td-right" style="font-weight:500">${fmt(r.bonus)}</td></tr>`).join('')}</tbody>`;
+    <tbody>${records.map(r=>`<tr><td style="font-size:11px;color:var(--ink-faint)">${r.year} ${r.quarter}</td><td><span class="badge badge-${deptColor(r.dept)}">${secOfRec(r)}</span></td><td>${r.name}</td><td style="font-size:12px;color:var(--ink-faint)">${r.detail||''}</td><td class="td-right" style="font-weight:500">${fmt(r.bonus)}</td></tr>`).join('')}</tbody>`;
 }
 async function clearQuarterData(){
   if(!confirm(`確定要清除 ${appSettings.year} ${appSettings.quarter} 的所有獎金資料嗎？`))return;
@@ -5431,12 +5431,12 @@ async function exportAllCSV(){
 }
 async function exportDeptCSV(dept){
   const {data}=await sb.from('bonus_records').select('*').eq('year',appSettings.year).eq('quarter',appSettings.quarter).eq('dept',dept);
-  doExportCSV(data,`${dept}_${appSettings.year}${appSettings.quarter}`);
+  doExportCSV(data,`${deptSec(dept)}_${appSettings.year}${appSettings.quarter}`);
 }
 function doExportCSV(records,filename){
   if(!records||!records.length){showToast('沒有資料可匯出');return;}
   const header='年度,季度,部門,姓名,職稱,說明,獎金\n';
-  const rows=records.map(r=>`${r.year},${r.quarter},${r.dept},${r.name},"${r.role_title||''}","${r.detail||''}",${r.bonus}`).join('\n');
+  const rows=records.map(r=>`${r.year},${r.quarter},${secOfRec(r)},${r.name},"${r.role_title||''}","${r.detail||''}",${r.bonus}`).join('\n');
   const blob=new Blob(['\uFEFF'+header+rows],{type:'text/csv;charset=utf-8;'});
   const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename+'.csv';a.click();
   URL.revokeObjectURL(url);showToast('✓ 已下載 CSV');
@@ -5543,7 +5543,7 @@ async function loadKpiReview(){
   if(!drafts.length){ de.innerHTML='<div class="empty-state"><div class="empty-icon">📭</div><div style="font-size:14px">本季尚無草稿</div></div>'; }
   else{
     de.innerHTML=`<table><thead><tr><th>部門</th><th>姓名</th><th>件數</th><th>評分</th><th class="td-right">試算獎金</th><th class="td-right">主管加給</th><th class="td-center">操作</th></tr></thead><tbody>`+
-      drafts.map(r=>`<tr><td><span class="badge badge-${deptColor(r.dept)}">${r.dept}</span></td><td>${r.name}</td><td>${r.ship_count}</td>`+
+      drafts.map(r=>`<tr><td><span class="badge badge-${deptColor(r.dept)}">${secOfRec(r)}</span></td><td>${r.name}</td><td>${r.ship_count}</td>`+
         `<td style="font-size:11px;color:var(--ink-faint)">${kpiScoreStr(r.dept,r.scores)}${r.score_total!=null?`（${r.score_total}）`:''}${r.probation_ratio<1?`<br>⏳試用比例 ${(r.probation_ratio*100).toFixed(1)}%`:''}</td>`+
         `<td class="td-right" style="font-weight:600;color:#6b4f8a">${fmt(r.final_bonus)}</td>`+
         `<td class="td-right"><input type="number" id="mgr-addon-${r.id}" value="${r.mgr_addon||0}" min="0" step="100" style="width:88px;padding:4px 6px;text-align:right" title="放行時併入總額（可留 0）"/></td>`+
@@ -5553,7 +5553,7 @@ async function loadKpiReview(){
   if(!rows.length){ he.innerHTML='<div class="empty-state"><div style="font-size:14px">尚無紀錄</div></div>'; }
   else{
     he.innerHTML=`<table><thead><tr><th>季度</th><th>部門</th><th>姓名</th><th>評分</th><th class="td-right">獎金</th><th class="td-center">狀態</th></tr></thead><tbody>`+
-      rows.map(r=>`<tr><td style="font-size:11px;color:var(--ink-faint)">${r.year} ${r.quarter}</td><td><span class="badge badge-${deptColor(r.dept)}">${r.dept}</span></td><td>${r.name}</td>`+
+      rows.map(r=>`<tr><td style="font-size:11px;color:var(--ink-faint)">${r.year} ${r.quarter}</td><td><span class="badge badge-${deptColor(r.dept)}">${secOfRec(r)}</span></td><td>${r.name}</td>`+
         `<td style="font-size:11px;color:var(--ink-faint)">${kpiScoreStr(r.dept,r.scores)}</td><td class="td-right">${fmt(r.final_bonus)}</td>`+
         `<td class="td-center"><span class="badge badge-${r.status==='released'?'green':'gold'}">${r.status==='released'?'已放行':'草稿'}</span></td></tr>`).join('')+`</tbody></table>`;
   }
@@ -5564,7 +5564,7 @@ async function releaseKpi(id){
   const addonEl=document.getElementById('mgr-addon-'+id);
   const addon=addonEl?(parseInt(addonEl.value)||0):(r.mgr_addon||0);
   const total=(r.final_bonus||0)+addon;
-  if(!confirm(`確定放行 ${r.name}（${r.dept}）？\n試算 ${fmt(r.final_bonus)}${addon?` ＋ 主管加給 ${fmt(addon)}`:''} ＝ ${fmt(total)}\n放行後將寫入正式獎金紀錄、財務可見。`)) return;
+  if(!confirm(`確定放行 ${r.name}（${secOfRec(r)}）？\n試算 ${fmt(r.final_bonus)}${addon?` ＋ 主管加給 ${fmt(addon)}`:''} ＝ ${fmt(total)}\n放行後將寫入正式獎金紀錄、財務可見。`)) return;
   const detail=(r.detail||'')+(addon?`｜主管加給 ${fmt(addon)}`:'')+'｜KPI放行';
   const ok=await saveRecord({dept:r.dept,name:r.name,bonus:total,role_title:r.role_title,detail,record_type:'quarterly'});
   if(!ok) return;
@@ -5628,11 +5628,11 @@ async function renderReconcile(){
   const grand=salesTotal+dealRel+rdTotal;
   let h='';
   h+=`<div class="card" style="margin-bottom:12px;border-color:#c99a2e;background:#fbf6ea"><div class="card-title" style="font-size:14px;margin-bottom:6px">📌 本月待辦</div><div style="font-size:13px;line-height:1.9">• 研發成交待覆核：<strong>${pendDealN}</strong> 段（${fmt(dealPend)}）<br>• 待審改綁／取消申請：<strong>${(pendReq.data||[]).length}</strong> 件<br>• 已確樣未出貨認列：<strong>${(notRec.data||[]).length}</strong> 筆</div></div>`;
-  h+=`<div class="card" style="margin-bottom:12px"><div class="card-title" style="font-size:14px">💰 業務部月結（${ym}）　合計 ${fmt(salesTotal)}</div>`;
+  h+=`<div class="card" style="margin-bottom:12px"><div class="card-title" style="font-size:14px">💰 業務課月結（${ym}）　合計 ${fmt(salesTotal)}</div>`;
   if(sM.length) h+=`<table><thead><tr><th>業務</th><th class="td-right">出貨金額</th><th class="td-right">新客獎金</th><th class="td-right">出貨獎金</th><th class="td-right">實發</th></tr></thead><tbody>${sM.map(r=>`<tr><td>${r.employees?.name||''}</td><td class="td-right">${fmtNum(Math.round(r.ship_amount||0))}</td><td class="td-right">${fmt(r.new_client_bonus||0)}</td><td class="td-right">${fmt(r.ship_bonus||0)}</td><td class="td-right">${r.status==='trial'?`<span style="color:var(--ink-faint)">${fmt(r.total_bonus||0)}<br><span style="font-size:10px">試算・不發放</span></span>`:`<strong>${fmt(r.total_bonus||0)}</strong>`}</td></tr>`).join('')}</tbody></table>`;
-  else h+=`<div class="info-box" style="font-size:12px">尚未結算（到「業務部 → 執行月結」）</div>`;
+  else h+=`<div class="info-box" style="font-size:12px">尚未結算（到「業務課 → 執行月結」）</div>`;
   h+=`</div>`;
-  h+=`<div class="card" style="margin-bottom:12px"><div class="card-title" style="font-size:14px">🧪 研發成交獎金（${ym}）</div><div style="font-size:13px;line-height:1.9">• 已放行：<strong>${fmt(dealRel)}</strong><br>• 待覆核：${fmt(dealPend)}（${pendDealN} 段，到「研發部 → 成交獎金」放行）</div></div>`;
+  h+=`<div class="card" style="margin-bottom:12px"><div class="card-title" style="font-size:14px">🧪 研發成交獎金（${ym}）</div><div style="font-size:13px;line-height:1.9">• 已放行：<strong>${fmt(dealRel)}</strong><br>• 待覆核：${fmt(dealPend)}（${pendDealN} 段，到「研發課 → 成交獎金」放行）</div></div>`;
   h+=`<div class="card" style="margin-bottom:12px"><div class="card-title" style="font-size:14px">🔬 研發打樣月結（${ym}）　合計 ${fmt(rdTotal)}</div>`;
   if(rM.length) h+=`<table><thead><tr><th>研發</th><th class="td-right">實發</th><th>狀態</th></tr></thead><tbody>${rM.map(r=>`<tr><td>${r.employees?.name||''}</td><td class="td-right"><strong>${fmt(r.total_bonus||0)}</strong></td><td style="font-size:11px">${r.status||''}</td></tr>`).join('')}</tbody></table>`;
   else h+=`<div class="info-box" style="font-size:12px">尚未結算</div>`;
@@ -5679,7 +5679,7 @@ async function renderSpecialList(){
   if(!el)return;
   const {data}=await sb.from('bonus_records').select('*').eq('record_type','special').eq('year',appSettings.year).eq('quarter',appSettings.quarter).order('created_at',{ascending:false});
   if(!data||!data.length){el.innerHTML='<div class="empty-state"><div class="empty-icon">🌟</div><div style="font-size:14px">本季尚無特別貢獻獎紀錄</div></div>';return;}
-  el.innerHTML=`<table><thead><tr><th>部門</th><th>姓名</th><th>事由</th><th class="td-right">金額</th></tr></thead><tbody>${data.map(r=>`<tr><td><span class="badge badge-${deptColor(r.dept)}">${r.dept}</span></td><td>${r.name}</td><td style="font-size:12px;color:var(--ink-faint)">${r.detail||''}</td><td class="td-right" style="font-weight:500">${fmt(r.bonus)}</td></tr>`).join('')}</tbody></table>`;
+  el.innerHTML=`<table><thead><tr><th>部門</th><th>姓名</th><th>事由</th><th class="td-right">金額</th></tr></thead><tbody>${data.map(r=>`<tr><td><span class="badge badge-${deptColor(r.dept)}">${secOfRec(r)}</span></td><td>${r.name}</td><td style="font-size:12px;color:var(--ink-faint)">${r.detail||''}</td><td class="td-right" style="font-weight:500">${fmt(r.bonus)}</td></tr>`).join('')}</tbody></table>`;
 }
 function initInnerTabs(){
   document.querySelectorAll('.inner-tabs').forEach(tabs=>{
@@ -5692,7 +5692,7 @@ function initInnerTabs(){
 async function renderSalesSummary(){
   const {data}=await sb.from('bonus_records').select('*').eq('dept','業務部').eq('year',appSettings.year).eq('quarter',appSettings.quarter);
   const el=document.getElementById('sales-sum-content');
-  if(!data||!data.length){el.innerHTML='<div class="empty-state"><div class="empty-icon">📋</div><div style="font-size:14px">本季尚無業務部資料</div></div>';return;}
+  if(!data||!data.length){el.innerHTML='<div class="empty-state"><div class="empty-icon">📋</div><div style="font-size:14px">本季尚無業務課資料</div></div>';return;}
   el.innerHTML=`<table><thead><tr><th>姓名</th><th>類型</th><th>說明</th><th class="td-right">獎金</th></tr></thead>
     <tbody>${data.map(r=>`<tr><td>${r.name}</td><td>${r.record_type==='monthly'?'月獎金':'季度回款達標'}</td><td style="font-size:12px;color:var(--ink-faint)">${r.detail||''}</td><td class="td-right">${fmt(r.bonus)}</td></tr>`).join('')}</tbody>
     <tfoot><tr><td colspan="3" style="padding:10px 13px;font-weight:500">合計</td><td class="td-right" style="font-weight:500;padding:10px 13px;font-family:'Noto Serif TC',serif">${fmt(data.reduce((s,r)=>s+r.bonus,0))}</td></tr></tfoot></table>`;
@@ -5700,7 +5700,19 @@ async function renderSalesSummary(){
 function show(id){const el=document.getElementById(id);if(el)el.style.display='block';}
 function fmt(n){return(n||0).toLocaleString('zh-TW')+' 元';}
 function fmtNum(n){return(n||0).toLocaleString('zh-TW');}
-function deptColor(d){return{業務部:'green',研發部:'blue',企劃部:'purple',採購部:'teal',生產部:'red'}[d]||'gold';}
+function deptColor(d){return{業務部:'green',研發部:'blue',企劃部:'purple',採購部:'teal',生產部:'red',品保部:'gold'}[d]||'gold';}
+// 2026-12-31 協理裁示：畫面與報表改顯示「課」（依組織架構圖 2026-12-29）。
+// dept 仍是計算與篩選用的代碼（業務部／研發部／企劃部…），不可改；要顯示時一律走 secOf／deptSec。
+// 課別依職稱判定；部門主管（業務經理、副廠長、協理）不屬於任何一課，維持顯示部。
+const DEPT_SEC={業務部:'業務課',研發部:'研發課',企劃部:'產品企劃課',採購部:'採購課',生產部:'廠務課',品保部:'品保課'};
+function deptSec(d){return DEPT_SEC[d]||d||'';}
+function secOf(dept,title){
+  const s=title||'';
+  if(dept==='業務部') return /協理|經理/.test(s)?'業務部':/內勤|行政/.test(s)?'業務行政課':'業務課';
+  if(dept==='生產部') return /廠長/.test(s)?'生產部':/製造|調製|充填|包裝/.test(s)?'製造課':/倉儲|秤料/.test(s)?'倉儲課':'廠務課';
+  return deptSec(dept);
+}
+function secOfRec(r){ const e=(typeof employees!=='undefined'&&employees||[]).find(x=>x.name===r.name&&x.dept===r.dept); return secOf(r.dept,(e&&e.role_title)||r.role_title); }
 // ===== 研發成交獎金 認列引擎（B② stage 2）=====
 // 池子劑型基數來源：劑型覆寫 > 正式編號劑型 > 原打樣劑型
 function dealBaseInfo(sc){
@@ -6017,14 +6029,14 @@ async function generateRdConfirmSheets(){
                          :Math.max(0,carry-thisQDeferred);
     return {payNow, deferredTotal:carry, thisQDeferred, carryBefore, released:rel};
   };
-  // 全研發部確樣品項一覽：每個人都看得到「所有品項」與三段歸屬（不含金額，避免互比薪資）。
+  // 全研發課確樣品項一覽：每個人都看得到「所有品項」與三段歸屬（不含金額，避免互比薪資）。
   // 個人表只列自己領到的，看不出「本該有我卻被登給別人」；有這張全覽才能由當事人自行發現遺漏。
   const allSorted=allRows.slice().sort((a,b)=>(b.confirmed||'').localeCompare(a.confirmed||''));
-  const allTable=allSorted.length?`<h2>附表、全研發部確樣品項一覽（供交叉核對）</h2>
+  const allTable=allSorted.length?`<h2>附表、全研發課確樣品項一覽（供交叉核對）</h2>
     <table><thead><tr><th>正式編號</th><th>品名</th><th>客戶</th><th>確樣日</th><th class="c">出貨認列</th><th>主責</th><th>打樣</th><th>確樣</th></tr></thead><tbody>
     ${allSorted.map(r=>`<tr><td>${esc(r.code)}</td><td>${esc(r.name)}</td><td>${esc(r.cust)}</td><td>${esc(r.confirmed)}${r.logged&&r.logged!==r.confirmed?`<br><span style="font-size:10px;color:#777">${esc(r.logged.slice(5).replace('-','/'))} 登錄</span>`:''}</td><td class="c">${r.recognized?'✅ 本季':(r.recAt?`✅ 已認列<br><span style="font-size:10px;color:#777">${esc(r.recAt)}</span>`:'待出貨')}</td><td>${esc(r.who['主責']||'—')}${r.who['協作']?`<br><span style="font-size:10px;color:#777">協作 ${esc(r.who['協作'])}</span>`:''}</td><td>${esc(r.who['打樣']||'—')}</td><td>${esc(r.who['確樣']||'—')}</td></tr>`).join('')}
     </tbody></table>
-    <p class="note">本表列出全研發部所有確樣品項與三段歸屬，不含金額。<b>若你參與了其中某個品項，但該段別沒有列出你的名字，請在下方異議欄註明。</b></p>`:'';
+    <p class="note">本表列出全研發課所有確樣品項與三段歸屬，不含金額。<b>若你參與了其中某個品項，但該段別沒有列出你的名字，請在下方異議欄註明。</b></p>`:'';
   // 同一品項的三段要排在一起，段內固定順序，避免同一支產品被別支插在中間
   const SEG_ORDER={primary:1, collaborator:2, sampling:3, confirm:4, oem:5};
   const sortDealRows=arr=>arr.slice().sort((a,b)=>
@@ -6653,7 +6665,7 @@ async function rdQuarterSendPanel(){
   const pend=qd.deals.filter(d=>d.status==='pending_review').length;
   const {rows,orphan}=rdQuarterRows(qd);
   if(!rows.length) return '';
-  return `<div class="card" style="margin-bottom:12px;border:2px solid #c99a2e"><div class="card-header"><div class="card-title" style="font-size:14px">📮 ${qd.yr} ${qd.q} 研發部送財務總覽（與簽回的個人確認表同口徑）</div>`+
+  return `<div class="card" style="margin-bottom:12px;border:2px solid #c99a2e"><div class="card-header"><div class="card-title" style="font-size:14px">📮 ${qd.yr} ${qd.q} 研發課送財務總覽（與簽回的個人確認表同口徑）</div>`+
     (pend?`<button class="btn btn-gold" onclick="rdSendQuarterAll()">🚀 本季全部送財務</button>`:`<span style="color:#2e7d52;font-size:13px">✅ 本季成交已全部放行</span>`)+`</div>`+
     `<div style="font-size:12px;color:var(--ink-faint);margin-bottom:6px">請逐人對照簽回表單的「本季合計」。一致後按「本季全部送財務」＝放行本季 ${pend} 段成交＋寫入課長加成／助理分潤；打樣獎金月結後已在財務的發放總表中。</div>`+
     (orphan?`<div style="font-size:12px;color:#b3541e;margin-bottom:6px">🩹 另有孤兒段 ${orphan.toLocaleString()} 元尚未指定接手人，送出前請先在下方卡片指定。</div>`:'')+
@@ -6673,7 +6685,7 @@ async function rdSendQuarterAll(){
   }
   const {rows}=rdQuarterRows(qd, ov);
   const red=plan.filter(p=>p.red).map(p=>p.code);
-  const ok=await confirmCard(`${qd.yr} ${qd.q} 研發部全部送財務`,
+  const ok=await confirmCard(`${qd.yr} ${qd.q} 研發課全部送財務`,
     `將放行 <strong>${plan.length}</strong> 個品項的成交獎金，並寫入課長加成／助理分潤。送出後財務看到的每人金額如下：<br><br>`+
     rdQuarterTable(rows)+
     (red.length?`<div style="margin-top:8px;color:#b3541e;font-size:12px">🔴 其中 ${red.length} 筆有紅字：${red.join('、')}——請確認都已看過</div>`:'')+
@@ -7046,6 +7058,7 @@ async function loadPayoutSummary(){
         (due.length?`本季到期里程碑：${due.map(m=>`${m[0]}（基準日 ${m[1]}，${m[2].toLocaleString()} 元）`).join('、')}，尚待認定達成`:'本季無到期里程碑')+
         (next?`；下一個：${next[0]}（基準日 ${next[1]}，${next[2].toLocaleString()} 元）`:'');
     }
+    if(e.dept==='品保部') return '品保課獎金制度尚未訂定，本季不計獎金';
     return '本季尚未結算，或結算結果為 0（請確認該部門是否已完成結算）';
   };
   // 2026-10-02 協理裁示：協理本人獎金一律「試算・不發放」，不列入給財務的總表、總額與匯出檔
@@ -7077,16 +7090,17 @@ function renderPayoutSummary(){
     el.innerHTML='<div class="empty-state"><div class="empty-icon">💰</div><div style="font-size:14px">本季尚無可發放的獎金</div></div>';
     return;
   }
-  const byDept={}; _payoutRows.forEach(r=>{(byDept[r.dept||'—']=byDept[r.dept||'—']||[]).push(r);});
+  const byDept={}; _payoutRows.forEach(r=>{const k=secOf(r.dept,r.role)||'—';(byDept[k]=byDept[k]||[]).push(r);});
   const grand=_payoutRows.reduce((s,r)=>s+r.total,0);
   const deferAll=_payoutRows.reduce((s,r)=>s+r.defer,0);
   let html='';
-  for(const [dept,rows] of Object.entries(byDept)){
+  for(const [sec,rows] of Object.entries(byDept)){
+    const dept=rows[0].dept;
     const sub=rows.reduce((s,r)=>s+r.total,0);
     const isRd=dept==='研發部';   // 成交/打樣獎金為研發部專屬，其他部門不列這兩欄
     const isSales=dept==='業務部'; // 業務月獎金（新客＋出貨）為業務部專屬
     html+=`<div style="margin-bottom:14px">
-      <div style="font-weight:600;margin-bottom:6px;color:var(--ink)">${esc2(dept)}　<span style="font-size:12px;color:var(--ink-faint)">小計 ${sub.toLocaleString()} 元　·　${rows.filter(r=>r.total>0).length}/${rows.length} 人有獎金</span></div>
+      <div style="font-weight:600;margin-bottom:6px;color:var(--ink)">${esc2(sec)}　<span style="font-size:12px;color:var(--ink-faint)">小計 ${sub.toLocaleString()} 元　·　${rows.filter(r=>r.total>0).length}/${rows.length} 人有獎金</span></div>
       <table><thead><tr><th>姓名</th><th>職稱</th>${isRd?'<th class="td-right">成交獎金</th><th class="td-right">打樣獎金</th>':''}${isSales?'<th class="td-right">業務月獎金（新客＋出貨）</th>':''}<th class="td-right">${isSales?'季度回款達標獎金':'部門季獎金'}</th><th class="td-right">團隊加成／分潤</th><th class="td-right">應發合計</th></tr></thead><tbody>
       ${rows.map(r=>r.total>0?`<tr>
         <td style="font-weight:500">${esc2(r.name)}</td>
@@ -7116,9 +7130,9 @@ function renderPayoutSummary(){
 }
 function exportPayoutCSV(){
   if(!_payoutRows.length){showToast('本季無可發放獎金');return;}
-  const head=['部門','姓名','職稱','成交獎金','打樣獎金','業務月獎金（新客＋出貨）','部門季獎金／業務季度回款達標','團隊加成／分潤','應發合計','暫緩累積','本季無獎金之原因'];
+  const head=['課別','姓名','職稱','成交獎金','打樣獎金','業務月獎金（新客＋出貨）','部門季獎金／業務季度回款達標','團隊加成／分潤','應發合計','暫緩累積','本季無獎金之原因'];
   const lines=[head.join(',')].concat(_payoutRows.map(r=>
-    [r.dept,r.name,r.role,r.deal,r.sampling,r.sales,r.dept_bonus,r.team,r.total,r.defer,r.zeroReason||''].map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')));
+    [secOf(r.dept,r.role),r.name,r.role,r.deal,r.sampling,r.sales,r.dept_bonus,r.team,r.total,r.defer,r.zeroReason||''].map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')));
   const grand=_payoutRows.reduce((s,r)=>s+r.total,0);
   lines.push(['','','','','','','','合計',grand,'',''].map(v=>`"${v}"`).join(','));
   const blob=new Blob(['﻿'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
@@ -7397,11 +7411,11 @@ async function confirmSalesImport(){
   const _badSp=[...new Set(rows.map(r=>r.sales_person).filter(sp=>{const s=new Set();employees.filter(e=>e.dept==='業務部').forEach(e=>{if(e.name)s.add(e.name.trim());if(e.csv_sales_alias)s.add(e.csv_sales_alias.trim());});return sp&&!s.has(sp.trim());}))];
   await confirmCard('✅ 銷貨匯入完成',
     `已匯入 <strong>${rows.length}</strong> 筆銷貨（${_ym}）。<br><br>`+
-    `🧪 研發成交：自動認列 <strong>${dealN}</strong> 筆（待你到「研發部 → 成交獎金」覆核放行）<br>`+
+    `🧪 研發成交：自動認列 <strong>${dealN}</strong> 筆（待你到「研發課 → 成交獎金」覆核放行）<br>`+
     `📦 部門件數：已配對更新（企劃／採購／生管）<br>`+
-    `💰 業務金額：請到「業務部 → 執行月結」結算 ${_ym}<br>`+
+    `💰 業務金額：請到「業務課 → 執行月結」結算 ${_ym}<br>`+
     (_badSp.length?`<br><span style="color:#b3541e">⚠ 業務名對不到員工、金額未計入：${_badSp.join('、')}</span>`:'')+
-    `<br><br><span style="color:var(--ink-faint)">下一步：① 研發覆核成交獎金 ② 業務部執行月結 ③ 看對帳</span>`,
+    `<br><br><span style="color:var(--ink-faint)">下一步：① 研發覆核成交獎金 ② 業務課執行月結 ③ 看對帳</span>`,
     '知道了');
 }
 
