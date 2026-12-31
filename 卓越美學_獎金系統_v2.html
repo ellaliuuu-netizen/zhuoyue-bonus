@@ -4758,7 +4758,10 @@ async function loadPurOnTime(){
   const {qs,qe}=purQuarterBounds(), today=new Date().toISOString().slice(0,10);
   const {data:ma}=await sb.from('material_arrivals').select('product_code,product_name,customer,kind,expected_date,actual_date,status,exclude_reason').gte('expected_date',qs).lte('expected_date',qe);
   const {data:ms}=await sb.from('system_settings').select('value,updated_at').eq('key','material_missing');
-  let missing=[]; try{ missing=Object.values(JSON.parse((ms&&ms[0]&&ms[0].value)||'{}')).filter(m=>m.since<=qe); }catch(e){}
+  // 2026-12-31 協理裁示：逐季核定不列入的未登錄項目（system_settings.material_missing_waived，鍵＝年季），只排除該季，下一季照常計
+  const {data:mw}=await sb.from('system_settings').select('value').eq('key','material_missing_waived');
+  let waivedKeys={}; try{ waivedKeys=((JSON.parse((mw&&mw[0]&&mw[0].value)||'{}')[`${appSettings.year}${appSettings.quarter}`])||{}).items||{}; }catch(e){}
+  let missing=[], waived=0; try{ Object.entries(JSON.parse((ms&&ms[0]&&ms[0].value)||'{}')).forEach(([k,m])=>{ if(!(m.since<=qe)) return; if(waivedKeys[k]) waived++; else missing.push(m); }); }catch(e){}
   let ok=0,late=0,overdue=0,ex=0,notDue=0; const lateList=[];
   (ma||[]).forEach(r=>{
     if(r.status==='excluded'){ex++;return;}
@@ -4768,10 +4771,10 @@ async function loadPurOnTime(){
   });
   const judged=ok+late+overdue+missing.length;
   const rate=judged?Math.round(ok/judged*1000)/10:null;
-  _purOT={ok,late,overdue,ex,notDue,missing:missing.length,judged,rate,syncedAt:ms&&ms[0]&&ms[0].updated_at};
+  _purOT={ok,late,overdue,ex,notDue,missing:missing.length,waived,judged,rate,syncedAt:ms&&ms[0]&&ms[0].updated_at};
   const el=document.getElementById('pur-ontime'); if(el&&rate!=null) el.value=rate;
   const info=document.getElementById('pur-ot-info');
-  if(info) info.innerHTML=`本季（依預計到貨日）：準時 <b>${ok}</b>｜延遲 ${late}｜逾期未到 ${overdue}｜<span style="color:#b3541e">預計到貨日未登錄 ${missing.length}（以未準時計）</span>｜不列入 ${ex}｜未到期 ${notDue}　→ 準時率 <b>${rate==null?'—':rate+'%'}</b>`
+  if(info) info.innerHTML=`本季（依預計到貨日）：準時 <b>${ok}</b>｜延遲 ${late}｜逾期未到 ${overdue}｜<span style="color:#b3541e">預計到貨日未登錄 ${missing.length}（以未準時計）</span>${waived?`｜未登錄但協理核定本季不列入 ${waived}`:''}｜不列入 ${ex}｜未到期 ${notDue}　→ 準時率 <b>${rate==null?'—':rate+'%'}</b>`
     +`<br>準時率＝準時 ÷（準時＋延遲＋逾期未到＋未登錄）。未登錄清單每日 09:35 自 Notion 更新${_purOT.syncedAt?`（最近 ${String(_purOT.syncedAt).slice(0,10)}）`:''}；供應商延誤經協理核定者列為不列入。`;
 }
 function purScoreBonusV1(score){
